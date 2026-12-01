@@ -1,0 +1,9 @@
+{
+  "name": "stackboard-memecho",
+  "version": "2.0.0",
+  "private": true,
+  "description": "StackBoard's MemEcho extension: watch the memory vault, keep memecho-sync installed and current, draw the vault in the Toolbox.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

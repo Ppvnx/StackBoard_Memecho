@@ -1,0 +1,46 @@
+{
+  "id": "memecho",
+  "name": "MemEcho",
+  "version": "2.0.0",
+  "description": "Somebody watching the memory vault. The vault itself is configuration — agents reach it through the `memecho` MCP server a team preset ships, and the auto-memory write-through cache is the `memecho-sync` Claude Code plugin — and neither has anyone watching it: the sync's only failure channel is ~/.claude/memecho-sync.log, which nobody opens. This is the `memecho:vault` probe (vault reachable, MCP sign-in finished, sync not erroring), the hourly job that says so out loud once per outage and takes new memecho-sync releases, and the Toolbox page that draws the vault in place. Off: all of it stops, and what Connect installed is uninstalled again — the plugin (its data kept), the vault's MCP server in Claude Code, and the marketplace when Connect registered it. Switching it back on asks for Connect again, which reinstalls.",
+  "category": "memory",
+  "main": "index.mjs",
+  "pages": [
+    {
+      "id": "vault",
+      "label": "MemEcho",
+      "icon": "brain",
+      "placement": "toolbox"
+    }
+  ],
+  "settings": [
+    {
+      "path": "url",
+      "label": "Vault URL",
+      "type": "text",
+      "help": "Where your MemEcho vault lives, e.g. https://memecho.ppvnx.com — the Toolbox page opens it, the probe asks it for /api/health, and saving it points the memecho-sync plugin there too (MEMECHO_URL in ~/.claude/memecho-sync.conf). Blank follows the `memecho` MCP server's host (Settings → MCP), which a team preset can set. The agents' MCP server itself is configured in Settings → MCP.",
+      "default": ""
+    },
+    {
+      "path": "auto_update",
+      "label": "Install memecho-sync updates automatically",
+      "type": "bool",
+      "help": "On (the default): the hourly watch takes a new memecho-sync release itself, so nobody runs a command — live sessions keep the version they launched with and the next one picks it up. Off: it only says a release is available.",
+      "default": true
+    }
+  ],
+  "setup": {
+    "version": 2,
+    "title": "Connect MemEcho",
+    "body": "Two things put this machine on the vault, and this button does both on the machine running the host:\n\n- **memecho-sync**, the Claude Code plugin that makes `~/.claude/projects/*/memory/*.md` a write-through cache of the vault, so a fact learned on one machine is there on the next. It registers the plugin's marketplace and installs it — the two commands you would otherwise type.\n- **The vault's MCP server**, for vaults that sign in with Google: it asks the vault (the Vault URL in Settings) for its sign-in client, adds the server to Claude Code with the client's secret kept in Claude Code's own secure storage, and opens the Google sign-in in your browser. A vault on Okta needs none of this — the plugin already carries its server.\n\nSessions started afterwards pick both up; live ones keep what they launched with. Pressing it again is safe: what is already in place is left alone.",
+    "action": {
+      "label": "Connect",
+      "method": "POST",
+      "path": "/api/v2/extensions/memecho/routes/install",
+      "body": {}
+    },
+    "verify": [
+      "memecho:vault"
+    ]
+  }
+}
