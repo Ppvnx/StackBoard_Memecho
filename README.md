@@ -1,7 +1,7 @@
 # StackBoard — MemEcho extension
 
 Somebody watching your [MemEcho](https://github.com/Ppvnx/MemEcho) memory vault, for
-[StackBoard](https://github.com/Ppvnx/StackBoard):
+[StackBoard](https://github.com/Ppvnx/StackBoard_Server):
 
 - **Connect** (the setup step) installs the `memecho-sync` Claude Code plugin — which makes
   `~/.claude/projects/*/memory/*.md` a write-through cache of the vault — and, for a vault that signs
