@@ -1,8 +1,10 @@
 # MemEcho extension — design notes
 
-Moved here from StackBoard's `docs/claude-notes.md` when MemEcho left the core (2026-12-01).
-Paths are the pre-move core layout: `lib/memecho.ts` is this repo's `memecho.mjs`,
-`lib/memecho_health.mjs` is `memecho_health.mjs`, the `memecho` probe is `memecho:vault`,
+Moved here from StackBoard's `docs/claude-notes.md` when MemEcho left the core (2026-12-01), and
+ported from JavaScript to Go (2026-12-02). Paths are the pre-move core layout: `lib/memecho.ts` is
+this repo's `memecho.go`, `lib/memecho_health.mjs` is `health.go`, `loginShellRun` is
+`memecho.go`'s, the "said before" read of the notification table is the `update_failure_said` config
+key, the `memecho` probe is `memecho:vault`,
 `builtin:memecho-watch` is `ext:memecho:watch`, `POST /api/v2/memecho/install` is
 `/api/v2/extensions/memecho/routes/install`, the Vault URL special case in the extensions PATCH route is
 `host.onConfig`, the off-switch special case in `setExtensionEnabled` is `host.onDisable`, the pi bridge

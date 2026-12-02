@@ -1,10 +1,10 @@
 {
   "id": "memecho",
   "name": "MemEcho",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Somebody watching the memory vault. The vault itself is configuration — agents reach it through the `memecho` MCP server a team preset ships, and the auto-memory write-through cache is the `memecho-sync` Claude Code plugin — and neither has anyone watching it: the sync's only failure channel is ~/.claude/memecho-sync.log, which nobody opens. This is the `memecho:vault` probe (vault reachable, MCP sign-in finished, sync not erroring), the hourly job that says so out loud once per outage and takes new memecho-sync releases, and the Toolbox page that draws the vault in place. Off: all of it stops, and what Connect installed is uninstalled again — the plugin (its data kept), the vault's MCP server in Claude Code, and the marketplace when Connect registered it. Switching it back on asks for Connect again, which reinstalls.",
   "category": "memory",
-  "main": "index.mjs",
+  "runtime": "go",
   "pages": [
     {
       "id": "vault",

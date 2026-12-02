@@ -19,14 +19,18 @@ and the marketplace when Connect registered it; switching it back on asks for Co
 
 ## Install
 
-**Extensions** (⌘K → Extensions) → paste `Ppvnx/StackBoard-Memecho` → Install, then **Connect**. Set the
+**Extensions** (⌘K → Extensions) → paste `Ppvnx/StackBoard_Memecho` → Install, then **Connect**. Set the
 **Vault URL** on its card if your vault is not the default (a team preset's `memecho` MCP server is
 followed when the field is blank).
+
+It is a Go extension (`"runtime": "go"`, built on StackBoard's
+[extension SDK](https://github.com/Ppvnx/StackBoard_Server/tree/main/extension)): the host builds it on
+install and on update, so the machine running the host needs the Go toolchain (https://go.dev/dl).
 
 ## Develop
 
 ```bash
-npm test          # node --test test/*.test.mjs
+go test ./...     # the pure decisions, and register driven over the SDK's protocol in a fake $HOME
 ```
 
 Design notes, including why each check and each guard exists: `NOTES.md`.
